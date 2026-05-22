@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutoriel Complet Azure DevOps — Déploiement de Zéro | ISSIAGA SOUMAH</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <svg class="azure-icon" viewBox="0 0 96 96" fill="none">
+                    <path d="M33.3 64.6L53 8.4c.5-1.5 2.4-1.5 2.9 0l12.8 38.6c.2.6.8 1 1.4 1h18.4c1.1 0 1.8-1.2 1.2-2.2L59.4 1.9C58.9.8 57.8.2 56.6.2H39.4c-1.2 0-2.3.6-2.8 1.7L1.2 86.3c-.5 1 .2 2.2 1.3 2.2h24.6c.8 0 1.5-.5 1.8-1.2l4.4-22.7z" fill="#0078D4"/>
+                    <path d="M59.4 95.8c1.2 0 2.3-.6 2.8-1.7l17.8-38.5c.6-1-.2-2.2-1.3-2.2H60.4c-.6 0-1.2.4-1.4 1L46.2 93.1c-.5 1.5 1.4 2.7 2.9 1.7l10.3-6z" fill="#0078D4"/>
+                </svg>
+                <span>Azure DevOps - EFET</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#preparation">Préparation</a></li>
+                <li><a href="#compte-azure">Compte Azure</a></li>
+                <li><a href="#compte-devops">Azure DevOps</a></li>
+                <li><a href="#repo">Dépôt</a></li>
+                <li><a href="#ressources-azure">Ressources</a></li>
+                <li><a href="#pipeline-ci">Pipeline CI</a></li>
+                <li><a href="#service-connection">Connexion</a></li>
+                <li><a href="#release-cd">Release CD</a></li>
+                <li><a href="#verification">Vérification</a></li>
+            </ul>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-bg">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="badge">
+                <span class="badge-dot"></span>
+                Tutoriel pour débutants
+            </div>
+            <h1>Déployez votre site sur <span class="highlight">Azure</span> en partant de zéro</h1>
+            <p class="hero-subtitle">
+                Un guide pas à pas, ultra-détaillé, pour créer votre compte Azure, configurer Azure DevOps, 
+                et déployer automatiquement vos sites web statiques (HTML/CSS/JS) et dynamiques (ASP.NET Core, Node.js).
+                Chaque clic est expliqué. Aucune connaissance prérequise.
+            </p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">9</span>
+                    <span class="stat-label">Étapes clés</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">2</span>
+                    <span class="stat-label">Types de sites</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">20+</span>
+                    <span class="stat-label">Captures d'écran</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Automatisé</span>
+                </div>
+            </div>
+            <div class="hero-cta">
+                <a href="#preparation" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Commencer le tutoriel
+                </a>
+                <a href="#pipeline-ci" class="btn btn-secondary">
+                    Voir les pipelines
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="pipeline-diagram">
+                <div class="flow-step">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    <span>Code</span>
+                </div>
+                <div class="flow-arrow">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </div>
+                <div class="flow-step">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    <span>Build</span>
+                </div>
+                <div class="flow-arrow">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </div>
+                <div class="flow-step">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    <span>Artifact</span>
+                </div>
+                <div class="flow-arrow">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </div>
+                <div class="flow-step">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span>Deploy</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+         SECTION 1 : AVANT DE COMMENCER
+         ============================================ -->
+    <section id="preparation" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Fondamentaux</span>
+                <h2>Avant de commencer</h2>
+                <p>Ce dont vous avez besoin et les concepts de base à comprendre avant de déployer.</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </div>
+                    <h3>Un ordinateur</h3>
+                    <p>Avec un navigateur web moderne (Chrome, Edge, Firefox) et une connexion Internet stable.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </div>
+                    <h3>Un compte Microsoft</h3>
+                    <p>Gratuit et nécessaire pour créer votre compte Azure. Vous pouvez en créer un sur outlook.com.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </div>
+                    <h3>Une carte bancaire</h3>
+                    <p>Pour la vérification d'identité sur Azure (aucun débit ne sera effectué avec le compte gratuit).</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    </div>
+                    <h3>Git (optionnel)</h3>
+                    <p>Pour gérer votre code. Vous pouvez aussi utiliser l'interface web d'Azure DevOps sans installer Git.</p>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 48px;">
+                <h3 style="font-size: 1.4rem;">Vue d'ensemble du processus complet</h3>
+                <p>Voici les grandes étapes que nous allons suivre ensemble :</p>
+            </div>
+
+            <div class="process-overview">
+                <div class="process-step">
+                    <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span>Créer comptes</span>
+                </div>
+                <svg class="process-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                <div class="process-step">
+                    <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                    <span>Créer ressources</span>
+                </div>
+                <svg class="process-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                <div class="process-step">
+                    <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    <span>Configurer CI</span>
+                </div>
+                <svg class="process-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                <div class="process-step">
+                    <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    <span>Connecter</span>
+                </div>
+                <svg class="process-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                <div class="process-step">
+                    <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span>Déployer (CD)</span>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 48px;">
+                <h3 style="font-size: 1.4rem;">Glossaire des termes clés</h3>
+                <p>Ne vous inquiétez pas si vous ne comprenez pas tout — chaque terme sera réexpliqué en contexte.</p>
+            </div>
+
+            <div class="glossary-grid">
+                <div class="glossary-term">
+                    <h4>Repository (Dépôt)</h4>
+                    <p>Un espace de stockage pour votre code source. C'est comme un dossier cloud qui garde l'historique de toutes vos modifications.</p>
+                </div>
+                <div class="glossary-term">
+                    <h4>Pipeline CI</h4>
+                    <p>Pipeline d'Intégration Continue. Automatise la compilation et les tests de votre code à chaque modification.</p>
+                </div>
+                <div class="glossary-term">
+                    <h4>Artifact</h4>
+                    <p>Le résultat compilé de votre code (fichiers prêts à déployer) généré par la pipeline CI.</p>
+                </div>
+                <div class="glossary-term">
+                    <h4>Pipeline CD / Release</h4>
+                    <p>Pipeline de Déploiement Continu. Prend l'artifact et le déploie automatiquement sur Azure.</p>
+                </div>
+                <div class="glossary-term">
+                    <h4>Service Connection</h4>
+                    <p>Le "pont" de confiance entre Azure DevOps et le portail Azure. Sans ça, le déploiement est impossible.</p>
+                </div>
+                <div class="glossary-term">
+                    <h4>App Service</h4>
+                    <p>Un service Azure qui héberge vos applications web dynamiques (ASP.NET, Node.js, Python, etc.).</p>
+                </div>
+                <div class="glossary-term">
+                    <h4>Blob Storage</h4>
+                    <p>Un service de stockage de fichiers sur Azure. Utilisé pour héberger des sites web statiques (HTML/CSS/JS).</p>
+                </div>
+                <div class="glossary-term">
+                    <h4>Agent</h4>
+                    <p>Une machine (virtuelle ou physique) qui exécute les tâches de votre pipeline. Azure fournit des agents gratuits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 2 : CRÉER SON COMPTE AZURE
+         ============================================ -->
+    <section id="compte-azure" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Étape 1 — ~10 minutes</span>
+                <h2>Créer son compte Azure</h2>
+                <p>Azure est la plateforme cloud de Microsoft. Nous allons y créer les ressources qui hébergeront votre site.</p>
+            </div>
+
+            <div class="info-box info-tip">
+                <div class="info-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                </div>
+                <div>
+                    <h4>Compte gratuit Azure</h4>
+                    <p>Microsoft offre <strong>200$ de crédits gratuits pendant 30 jours</strong> + des services gratuits permanents (comme l'hébergement web F1). Aucun débit ne sera effectué sans votre consentement.</p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h4>Accéder au site Azure</h4>
+                    <p>Ouvrez votre navigateur et allez sur <a href="https://azure.microsoft.com/fr-fr/free/" target="_blank" style="color: var(--primary);">azure.microsoft.com/fr-fr/free/</a>. Cliquez sur le bouton <strong>"Commencer gratuitement"</strong> ou <strong>"Start free"</strong>.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/37%20Cr%C3%A9er%20son%20compte%20Azure.png" alt="Page d'accueil Azure avec le bouton Commencer gratuitement" loading="lazy">
+                        <span class="image-caption">Page d'accueil d'Azure — cliquez sur "Commencer gratuitement" pour créer votre compte</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h4>Se connecter avec un compte Microsoft</h4>
+                    <p>Si vous avez déjà un compte Microsoft (Outlook, Hotmail, Xbox), utilisez-le. Sinon, cliquez sur <strong>"Créer un compte"</strong> et suivez les étapes (adresse e-mail + mot de passe).</p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <h4>Vérifier votre identité</h4>
+                    <p>Azure demande une vérification en deux étapes pour éviter les fraudes :</p>
+                    <ul style="margin: 12px 0; padding-left: 24px; color: var(--text-secondary);">
+                        <li>Un <strong>numéro de téléphone</strong> pour recevoir un code SMS</li>
+                        <li>Une <strong>carte bancaire</strong> pour vérifier votre identité (aucun débit, juste une autorisation de 1€ temporaire)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <h4>Accepter les conditions et accéder au portail</h4>
+                    <p>Cochez la case d'acceptation des conditions, puis cliquez sur <strong>"Inscription"</strong>. Une fois terminé, vous serez redirigé vers le <strong>Portail Azure</strong> à l'adresse <code class="inline-code">portal.azure.com</code>.</p>
+                </div>
+            </div>
+
+            <div class="info-box info-note">
+                <div class="info-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                </div>
+                <div>
+                    <h4>Conservez vos identifiants</h4>
+                    <p>Notez l'adresse e-mail et le mot de passe de votre compte Microsoft. Vous en aurez besoin pour chaque connexion au portail Azure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 3 : CRÉER SON ORGANISATION AZURE DEVOPS
+         ============================================ -->
+    <section id="compte-devops" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Étape 2 — ~10 minutes</span>
+                <h2>Créer son organisation Azure DevOps</h2>
+                <p>Azure DevOps est l'outil qui va automatiser le déploiement de votre code. Il faut d'abord y créer une organisation et un projet.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h4>Accéder à Azure DevOps</h4>
+                    <p>Ouvrez votre navigateur et allez sur <a href="https://dev.azure.com" target="_blank" style="color: var(--primary);">dev.azure.com</a>. Connectez-vous avec le <strong>même compte Microsoft</strong> que celui utilisé pour Azure.</p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h4>Créer une organisation</h4>
+                    <p>Cliquez sur <strong>"+ New organization"</strong> (Nouvelle organisation). Donnez-lui un nom unique (par exemple <code class="inline-code">votre-nom-devops</code>). Choisissez une région proche de chez vous (Europe de l'Ouest recommandée).</p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <h4>Créer un projet</h4>
+                    <p>Dans votre nouvelle organisation, cliquez sur <strong>"+ New project"</strong>. Remplissez :</p>
+                    <ul style="margin: 12px 0; padding-left: 24px; color: var(--text-secondary);">
+                        <li><strong>Nom du projet</strong> : par exemple <code class="inline-code">MonSiteWeb</code></li>
+                        <li><strong>Visibilité</strong> : Privé (recommandé)</li>
+                        <li><strong>Version control</strong> : Git</li>
+                        <li><strong>Work item process</strong> : Basic</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <h4>Créer un Personal Access Token (PAT)</h4>
+                    <p>Le PAT est comme un mot de passe spécial pour connecter Azure DevOps à d'autres outils. Voici comment le créer :</p>
+                    <p style="margin-top: 8px;"><strong>Cliquez sur l'icône utilisateur</strong> (en haut à droite) → <strong>Personal access tokens</strong> :</p>
+                    <div class="step-image">
+                        <img src="./images/Personal%20acces%20token%201.jpeg" alt="Menu utilisateur Azure DevOps avec l'option Personal access tokens" loading="lazy">
+                        <span class="image-caption">Cliquez sur l'icône utilisateur en haut à droite, puis sur "Personal access tokens"</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">05</div>
+                <div class="step-content">
+                    <h4>Configurer le token</h4>
+                    <p>Dans la fenêtre de création, remplissez les champs :</p>
+                    <ul style="margin: 12px 0; padding-left: 24px; color: var(--text-secondary);">
+                        <li><strong>Name</strong> : donnez un nom explicite (ex: <code class="inline-code">agent-token</code>)</li>
+                        <li><strong>Organization</strong> : sélectionnez votre organisation</li>
+                        <li><strong>Expiration</strong> : 90 jours (maximum recommandé)</li>
+                        <li><strong>Scopes</strong> : sélectionnez <strong>"Full access"</strong> pour ce tutoriel</li>
+                    </ul>
+                    <div class="step-image">
+                        <img src="./images/Personal%20acces%20token%202.jpeg" alt="Formulaire de création du Personal Access Token" loading="lazy">
+                        <span class="image-caption">Remplissez le nom, l'organisation, la durée et choisissez "Full access"</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">06</div>
+                <div class="step-content">
+                    <h4>Copier et sauvegarder le token</h4>
+                    <p>Cliquez sur <strong>"Create"</strong>. Le token s'affiche <strong>UNE SEULE FOIS</strong>. Copiez-le immédiatement dans un fichier texte sécurisé sur votre ordinateur. Vous en aurez besoin pour configurer l'agent de déploiement.</p>
+                </div>
+            </div>
+
+            <div class="info-box info-warning">
+                <div class="info-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <div>
+                    <h4>Important — Le token est confidentiel</h4>
+                    <p>Le PAT est comme un mot de passe. Ne le partagez jamais, ne le publiez pas sur Internet. Si vous le perdez, vous devrez en créer un nouveau.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 4 : CONFIGURER LE DÉPÔT DE CODE
+         ============================================ -->
+    <section id="repo" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Étape 3 — ~15 minutes</span>
+                <h2>Configurer le dépôt de code</h2>
+                <p>Votre code doit être stocké dans un dépôt pour qu'Azure DevOps puisse le récupérer et le déployer automatiquement.</p>
+            </div>
+
+            <div class="two-paths">
+                <div class="path-card">
+                    <div class="path-header static">
+                        <div class="path-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                        </div>
+                        <h3>Option A : Azure Repos (recommandé)</h3>
+                    </div>
+                    <div class="path-content">
+                        <div class="step-card" style="background: transparent; border: none; padding: 0;">
+                            <div class="step-number" style="width: 36px; height: 36px; font-size: 1rem;">1</div>
+                            <div class="step-content">
+                                <h4>Dans votre projet Azure DevOps</h4>
+                                <p>Cliquez sur <strong>"Repos"</strong> dans le menu de gauche. Un dépôt Git est déjà créé par défaut.</p>
+                            </div>
+                        </div>
+                        <div class="step-card" style="background: transparent; border: none; padding: 0;">
+                            <div class="step-number" style="width: 36px; height: 36px; font-size: 1rem;">2</div>
+                            <div class="step-content">
+                                <h4>Cloner le dépôt en local</h4>
+                                <p>Copiez l'URL affichée (format HTTPS), puis dans un terminal :</p>
+                            </div>
+                        </div>
+                        <div class="step-image">
+                            <img src="./screenshots/01%20Repos%20Sur%20Azure%20devOps.png" alt="Interface Azure Repos dans Azure DevOps" loading="lazy">
+                            <span class="image-caption">L'interface Azure Repos affiche votre dépôt Git avec les fichiers et l'historique</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="path-card">
+                    <div class="path-header dynamic">
+                        <div class="path-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                        </div>
+                        <h3>Option B : GitHub</h3>
+                    </div>
+                    <div class="path-content">
+                        <div class="step-card" style="background: transparent; border: none; padding: 0;">
+                            <div class="step-number" style="width: 36px; height: 36px; font-size: 1rem;">1</div>
+                            <div class="step-content">
+                                <h4>Créer un repo sur GitHub</h4>
+                                <p>Allez sur <a href="https://github.com" target="_blank" style="color: var(--primary);">github.com</a>, créez un nouveau repository public ou privé.</p>
+                            </div>
+                        </div>
+                        <div class="step-card" style="background: transparent; border: none; padding: 0;">
+                            <div class="step-number" style="width: 36px; height: 36px; font-size: 1rem;">2</div>
+                            <div class="step-content">
+                                <h4>Connecter GitHub à Azure DevOps</h4>
+                                <p>Dans Azure DevOps, allez dans <strong>Project Settings → GitHub connections</strong> et autorisez l'accès.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 40px;">
+                <h3 style="font-size: 1.3rem;">Commandes Git de base</h3>
+                <p>Pour envoyer votre code dans le dépôt :</p>
+            </div>
+
+            <div class="code-section">
+                <div class="code-header">
+                    <div class="code-tabs">
+                        <button class="code-tab active">Commandes Git</button>
+                    </div>
+                    <button class="copy-btn" onclick="copyCode(this)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        Copier
+                    </button>
+                </div>
+                <div class="code-content">
+                    <pre><code><span class="comment"># Se placer dans le dossier de votre projet</span>
+<span class="keyword">cd</span> <span class="string">chemin/vers/mon-projet</span>
+
+<span class="comment"># Initialiser Git (si ce n'est pas déjà fait)</span>
+<span class="keyword">git</span> <span class="property">init</span>
+
+<span class="comment"># Ajouter tous les fichiers</span>
+<span class="keyword">git</span> <span class="property">add</span> <span class="string">.</span>
+
+<span class="comment"># Créer un commit (snapshot)</span>
+<span class="keyword">git</span> <span class="property">commit</span> <span class="string">-m</span> <span class="string">"Premier commit"</span>
+
+<span class="comment"># Connecter au dépôt distant (remplacez par votre URL)</span>
+<span class="keyword">git</span> <span class="property">remote</span> <span class="property">add</span> <span class="property">origin</span> <span class="string">https://dev.azure.com/votre-org/votre-projet/_git/votre-repo</span>
+
+<span class="comment"># Envoyer le code</span>
+<span class="keyword">git</span> <span class="property">push</span> <span class="property">-u</span> <span class="property">origin</span> <span class="property">main</span></code></pre>
+                </div>
+            </div>
+
+            <div class="info-box info-tip">
+                <div class="info-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                </div>
+                <div>
+                    <h4>Branche principale</h4>
+                    <p>Par défaut, la branche principale s'appelle <code class="inline-code">main</code> (ou parfois <code class="inline-code">master</code> sur d'anciens projets). C'est cette branche qui déclenchera la pipeline CI.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ============================================
+         SECTION 5 : CRÉER LES RESSOURCES AZURE
+         ============================================ -->
+    <section id="ressources-azure" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Étape 4 — ~20 minutes</span>
+                <h2>Créer les ressources Azure</h2>
+                <p>Choisissez votre parcours selon le type de site que vous voulez déployer. Les deux méthodes sont expliquées en détail.</p>
+            </div>
+
+            <div class="two-paths">
+                <!-- PARCOURS A : SITE STATIQUE -->
+                <div class="path-card">
+                    <div class="path-header static">
+                        <div class="path-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+                        </div>
+                        <h3>Parcours A — Site Statique</h3>
+                    </div>
+                    <div class="path-content">
+                        <p style="color: var(--text-secondary); margin-bottom: 20px;">Pour les sites HTML/CSS/JS sans serveur. Utilise le <strong>Stockage Blob Azure</strong>.</p>
+
+                        <div class="step-card" style="background: transparent; border: 1px solid var(--border-color); padding: 20px;">
+                            <div class="step-number" style="width: 36px; height: 36px; font-size: 1rem;">1</div>
+                            <div class="step-content">
+                                <h4>Créer un compte de stockage</h4>
+                                <p>Dans le portail Azure, cliquez sur <strong>"Créer une ressource"</strong> → <strong>"Compte de stockage"</strong>. Remplissez :</p>
+                                <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 0.9rem;">
+                                    <li><strong>Groupe de ressources</strong> : créez-en un nouveau (ex: <code class="inline-code">rg-mon-site</code>)</li>
+                                    <li><strong>Nom du compte</strong> : doit être <strong>unique mondial</strong> (ex: <code class="inline-code">monsitestatique123</code>)</li>
+                                    <li><strong>Région</strong> : France Central ou Europe de l'Ouest</li>
+                                    <li><strong>Performance</strong> : Standard</li>
+                                    <li><strong>Redondance</strong> : Stockage localement redondant (LRS)</li>
+                                </ul>
+                                <div class="step-image">
+                                    <img src="./images/Stockage%20Blob.jpeg" alt="Création d'un compte de stockage Blob dans le portail Azure" loading="lazy">
+                                    <span class="image-caption">Le compte de stockage est créé dans un groupe de ressources dédié</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="step-card" style="background: transparent; border: 1px solid var(--border-color); padding: 20px;">
+                            <div class="step-number" style="width: 36px; height: 36px; font-size: 1rem;">2</div>
+                            <div class="step-content">
+                                <h4>Activer le site web statique</h4>
+                                <p>Une fois le compte créé, allez dans <strong>"Site web statique"</strong> dans le menu de gauche. Sélectionnez <strong>"Activé"</strong> et configurez :</p>
+                                <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 0.9rem;">
+                                    <li><strong>Document index</strong> : <code class="inline-code">index.html</code></li>
+                                    <li><strong>Chemin du document d'erreur</strong> : <code class="inline-code">index.html</code> (ou <code class="inline-code">404.html</code>)</li>
+                                </ul>
+                                <p style="font-size: 0.9rem; margin-top: 8px;">Cliquez sur <strong>"Enregistrer"</strong>. L'URL de votre site s'affiche !</p>
+                                <div class="step-image">
+                                    <img src="./images/Site%20Web%20statique.jpeg" alt="Activation du site web statique dans le compte de stockage" loading="lazy">
+                                    <span class="image-caption">Activez le site web statique et définissez index.html comme document par défaut</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="step-card" style="background: transparent; border: 1px solid var(--border-color); padding: 20px;">
+                            <div class="step-number" style="width: 36px; height: 36px; font-size: 1rem;">3</div>
+                            <div class="step-content">
+                                <h4>Récupérer les clés d'accès</h4>
+                                <p>Dans le menu de gauche, allez dans <strong>"Sécurité + réseau" → "Clés d'accès"</strong>. Vous verrez deux clés (key1 et key2). Cliquez sur <strong>"Afficher"</strong> pour voir la valeur de <strong>key1</strong>.</p>
+                                <div class="step-image">
+                                    <img src="./images/cle%20d'acces%20sur%20la%20resource%20soumtech.jpeg" alt="Page des clés d'accès du compte de stockage" loading="lazy">
+                                    <span class="image-caption">Récupérez la clé d'accès key1 — elle servira pour le déploiement automatique</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="step-card" style="background: transparent; border: 1px solid var(--border-color); padding: 20px;">
+                            <div class="step-number" style="width: 36px; height: 36px; font-size: 1rem;">4</div>
+                            <div class="step-content">
+                                <h4>Autoriser l'accès anonyme</h4>
+                                <p>Toujours dans le menu de gauche, allez dans <strong>"Configuration"</strong> (sous Paramètres). Activez <strong>"Autoriser l'accès anonyme aux objets blob"</strong> sur <strong>"Activé"</strong>. Cela permet aux visiteurs de voir votre site sans authentification.</p>
+                                <div class="step-image">
+                                    <img src="./images/Config%20Autorisation%20acces%20anonyme%20aux%20objets%20blob.jpeg" alt="Configuration de l'accès anonyme aux objets blob" loading="lazy">
+                                    <span class="image-caption">Activez l'accès anonyme pour que votre site soit visible publiquement</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="step-card" style="background: transparent; border: 1px solid var(--border-color); padding: 20px;">
+                            <div class="step-number" style="width: 36px; height: 36px; font-size: 1rem;">5</div>
+                            <div class="step-content">
+                                <h4>Vérifier le conteneur $web</h4>
+                                <p>Dans <strong>"Stockage des données" → "Conteneurs"</strong>, vous devriez voir un conteneur nommé <code class="inline-code">$web</code> créé automatiquement. Son niveau d'accès doit être <strong>"Blob"</strong> (ou "Conteneur"). C'est ici que vos fichiers seront déployés.</p>
+                                <div class="step-image">
+                                    <img src="./images/Conteneurs%20$web.jpeg" alt="Liste des conteneurs avec le conteneur $web visible" loading="lazy">
+                                    <span class="image-caption">Le conteneur $web est créé automatiquement — c'est la destination de votre déploiement</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PARCOURS B : SITE DYNAMIQUE -->
+                <div class="path-card">
+                    <div class="path-header dynamic">
+                        <div class="path-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </div>
+                        <h3>Parcours B — Site Dynamique</h3>
+                    </div>
+                    <div class="path-content">
+                        <p style="color: var(--text-secondary); margin-bottom: 20px;">Pour ASP.NET Core, Node.js, Python, etc. Utilise <strong>Azure App Service</strong>.</p>
+
+                        <div class="step-card" style="background: transparent; border: 1px solid var(--border-color); padding: 20px;">
+                            <div class="step-number" style="width: 36px; height: 36px; font-size: 1rem;">1</div>
+                            <div class="step-content">
+                                <h4>Créer une App Service</h4>
+                                <p>Dans le portail Azure, cliquez sur <strong>"Créer une ressource"</strong> → <strong>"Application Web"</strong> (ou "Web App"). Remplissez :</p>
+                                <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 0.9rem;">
+                                    <li><strong>Groupe de ressources</strong> : créez-en un nouveau</li>
+                                    <li><strong>Nom</strong> : unique mondial (ex: <code class="inline-code">mon-app-net-123</code>)</li>
+                                    <li><strong>Publier</strong> : Code</li>
+                                    <li><strong>Pile d'exécution</strong> : .NET 8 (Windows) ou Node 20 (Linux)</li>
+                                    <li><strong>Système d'exploitation</strong> : selon votre technologie</li>
+                                    <li><strong>Région</strong> : France Central ou Europe de l'Ouest</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step-card" style="background: transparent; border: 1px solid var(--border-color); padding: 20px;">
+                            <div class="step-number" style="width: 36px; height: 36px; font-size: 1rem;">2</div>
+                            <div class="step-content">
+                                <h4>Choisir le plan tarifaire</h4>
+                                <p>Dans <strong>"Plan App Service"</strong>, créez un nouveau plan :</p>
+                                <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 0.9rem;">
+                                    <li><strong>Nom</strong> : <code class="inline-code">asp-mon-app</code></li>
+                                    <li><strong>Système d'exploitation</strong> : identique à l'app</li>
+                                    <li><strong>Région</strong> : identique à l'app</li>
+                                    <li><strong>Tarif</strong> : <strong>F1 (Gratuit)</strong> pour tester, ou B1 (Basic) pour la production</li>
+                                </ul>
+                                <p style="font-size: 0.9rem; margin-top: 8px;">Le plan F1 est gratuit mais a des limitations (1 Go RAM, pas de domaine personnalisé, etc.).</p>
+                            </div>
+                        </div>
+
+                        <div class="step-card" style="background: transparent; border: 1px solid var(--border-color); padding: 20px;">
+                            <div class="step-number" style="width: 36px; height: 36px; font-size: 1rem;">3</div>
+                            <div class="step-content">
+                                <h4>Configurer les variables d'environnement</h4>
+                                <p>Une fois l'App Service créée, allez dans <strong>"Configuration" → "Paramètres de l'application"</strong>. Ajoutez vos variables :</p>
+                                <ul style="margin: 8px 0; padding-left: 20px; color: var(--text-secondary); font-size: 0.9rem;">
+                                    <li><code class="inline-code">ASPNETCORE_ENVIRONMENT</code> = <code class="inline-code">Production</code> (pour .NET)</li>
+                                    <li><code class="inline-code">NODE_ENV</code> = <code class="inline-code">production</code> (pour Node.js)</li>
+                                    <li>Vos chaînes de connexion, clés API, etc.</li>
+                                </ul>
+                                <p style="font-size: 0.9rem; margin-top: 8px;">Cliquez sur <strong>"Enregistrer"</strong> en haut. L'application redémarrera automatiquement.</p>
+                            </div>
+                        </div>
+
+                        <div class="step-card" style="background: transparent; border: 1px solid var(--border-color); padding: 20px;">
+                            <div class="step-number" style="width: 36px; height: 36px; font-size: 1rem;">4</div>
+                            <div class="step-content">
+                                <h4>Vérifier l'URL par défaut</h4>
+                                <p>Dans la page <strong>"Vue d'ensemble"</strong> de votre App Service, copiez l'<strong>"URL par défaut"</strong> (format <code class="inline-code">https://votre-app.azurewebsites.net</code>). C'est l'adresse où votre site sera accessible après déploiement.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box info-tip" style="margin-top: 32px;">
+                <div class="info-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                </div>
+                <div>
+                    <h4>Quel parcours choisir ?</h4>
+                    <p><strong>Site statique</strong> = HTML/CSS/JS pur, Jekyll, Hugo, site vitrine sans base de données.<br><strong>Site dynamique</strong> = ASP.NET Core, Node.js/Express, PHP, Python/Django, API REST, site avec base de données.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 6 : PIPELINE D'INTÉGRATION CONTINUE (CI)
+         ============================================ -->
+    <section id="pipeline-ci" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Étape 5 — ~15 minutes</span>
+                <h2>Pipeline d'Intégration Continue (CI)</h2>
+                <p>La pipeline CI récupère votre code, le compile, exécute les tests, et produit un artifact (fichier prêt à déployer).</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h4>Accéder à la section Pipelines</h4>
+                    <p>Dans Azure DevOps, cliquez sur <strong>"Pipelines"</strong> dans le menu de gauche, puis sur <strong>"Create Pipeline"</strong> (ou "Nouvelle pipeline").</p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h4>Créer une Pipeline CI</h4>
+                    <p>Cliquez sur <strong>"New pipeline"</strong> pour démarrer la création d'une nouvelle pipeline d'intégration continue.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/02%20Creation%20de%20Pipeline%20CI.png" alt="Création d'une nouvelle pipeline CI dans Azure DevOps" loading="lazy">
+                        <span class="image-caption">Cliquez sur "New pipeline" pour créer votre pipeline CI</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <h4>Choisir l'éditeur classique</h4>
+                    <p>Choisissez <strong>"Use the classic editor"</strong> pour une configuration visuelle guidée.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/03%20Use%20the%20classic%20editor%20.png" alt="Sélection de l'éditeur classique pour la pipeline" loading="lazy">
+                        <span class="image-caption">Sélectionnez "Use the classic editor" pour une configuration visuelle</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <h4>Sélectionner la source</h4>
+                    <p>Sélectionnez votre dépôt (Azure Repos Git ou GitHub). Choisissez la branche <strong>"main"</strong> (ou "master"). Cliquez sur <strong>"Continue"</strong>.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/04%20Selectionner%20la%20source%20de%20depos.png" alt="Sélection de la source du dépôt pour la pipeline" loading="lazy">
+                        <span class="image-caption">Sélectionnez votre dépôt Azure Repos Git et la branche main</span>
+                    </div>
+                    <div class="step-image">
+                        <img src="./images/pipeline%20demo.jpeg" alt="Liste des pipelines récemment exécutées dans Azure DevOps" loading="lazy">
+                        <span class="image-caption">La section Pipelines liste toutes vos pipelines CI avec leur historique d'exécution</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">05</div>
+                <div class="step-content">
+                    <h4>Choisir un template</h4>
+                    <p>Sélectionnez le template correspondant à votre technologie :</p>
+                    <ul style="margin: 12px 0; padding-left: 24px; color: var(--text-secondary);">
+                        <li><strong>ASP.NET Core</strong> : choisissez "ASP.NET Core"</li>
+                        <li><strong>Node.js</strong> : choisissez "Node.js"</li>
+                        <li><strong>Site statique</strong> : choisissez "Empty job" (travail vide)</li>
+                    </ul>
+                    <div class="step-image">
+                        <img src="./screenshots/05%20Site%20static%20selectionnez%20Empty%20job.png" alt="Sélection du template Empty job pour un site statique" loading="lazy">
+                        <span class="image-caption">Pour un site statique, sélectionnez le template "Empty job"</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">06</div>
+                <div class="step-content">
+                    <h4>Configurer les triggers</h4>
+                    <p>Cliquez sur l'onglet <strong>"Triggers"</strong> pour accéder aux paramètres de déclenchement de la pipeline.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/06%20Configurer%20les%20triggers%20%20declencheurs%20sur%20l'onglet%20.png" alt="Onglet Triggers dans la configuration de la pipeline" loading="lazy">
+                        <span class="image-caption">Accédez à l'onglet Triggers pour configurer les déclencheurs</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">07</div>
+                <div class="step-content">
+                    <h4>Activer l'intégration continue</h4>
+                    <p>Cochez <strong>"Enable continuous integration"</strong> pour que la pipeline se lance automatiquement à chaque push sur la branche <code class="inline-code">main</code>.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/07%20Cocher%20Enable%20continuous%20integration.png" alt="Activation de l'intégration continue dans les triggers" loading="lazy">
+                        <span class="image-caption">Cochez "Enable continuous integration" pour activer le déclenchement automatique</span>
+                    </div>
+                    <div class="step-image">
+                        <img src="./images/trigger.jpeg" alt="Configuration des triggers CI dans Azure DevOps" loading="lazy">
+                        <span class="image-caption">Activez "Enable continuous integration" et filtrez sur la branche main</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">08</div>
+                <div class="step-content">
+                    <h4>Choisir l'agent pool</h4>
+                    <p>Dans les paramètres du job, sélectionnez <strong>"Default"</strong> comme Agent pool (ou Azure Pipelines si vous utilisez l'agent cloud).</p>
+                    <div class="step-image">
+                        <img src="./screenshots/08%20choisissez%20default%20pour%20agent%20pool.png" alt="Sélection de l'agent pool Default pour le pipeline" loading="lazy">
+                        <span class="image-caption">Sélectionnez "Default" comme Agent pool pour exécuter la pipeline</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">09</div>
+                <div class="step-content">
+                    <h4>Ajouter la tâche Copy Files</h4>
+                    <p>Dans l'éditeur visuel, cliquez sur le <strong>"+"</strong> à côté de "Agent job 1". Recherchez <strong>"Copy Files"</strong> dans la barre de recherche.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/09%20Ajouter%20la%20t%C3%A2che%20%20Copy%20Files.png" alt="Recherche de la tâche Copy Files dans le marketplace" loading="lazy">
+                        <span class="image-caption">Recherchez "Copy Files" dans la barre de recherche des tâches</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">10</div>
+                <div class="step-content">
+                    <h4>Ajouter la tâche Copy Files</h4>
+                    <p>Cliquez sur <strong>"Add"</strong> pour ajouter la tâche Copy Files à votre pipeline. Elle apparaît dans la liste des tâches du job.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/10%20Ajoute%20de%20la%20t%C3%A2che%20Copy%20Files.png" alt="Tâche Copy Files ajoutée au pipeline" loading="lazy">
+                        <span class="image-caption">La tâche Copy Files est ajoutée à la liste des tâches du pipeline</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">11</div>
+                <div class="step-content">
+                    <h4>Configurer Copy Files</h4>
+                    <p>Cliquez sur la tâche Copy Files pour la configurer :</p>
+                    <ul style="margin: 12px 0; padding-left: 24px; color: var(--text-secondary);">
+                        <li><strong>Source Folder</strong> : <code class="inline-code">src</code> (ou <code class="inline-code">$(Build.SourcesDirectory)</code>)</li>
+                        <li><strong>Contents</strong> : <code class="inline-code">**</code> (tous les fichiers) ou <code class="inline-code">index.html</code></li>
+                        <li><strong>Target Folder</strong> : <code class="inline-code">$(Build.ArtifactStagingDirectory)</code></li>
+                    </ul>
+                    <div class="step-image">
+                        <img src="./screenshots/11%20config%20de%20la%20t%C3%A2che%20Copy%20Files.png" alt="Configuration détaillée de la tâche Copy Files" loading="lazy">
+                        <span class="image-caption">Configurez les dossiers source, contenu et destination de la tâche Copy Files</span>
+                    </div>
+                    <div class="step-image">
+                        <img src="./images/Copy%20Files%20to.jpeg" alt="Configuration de la tâche Copy Files dans la pipeline" loading="lazy">
+                        <span class="image-caption">La tâche Copy Files copie vos fichiers sources vers le dossier de staging des artifacts</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">12</div>
+                <div class="step-content">
+                    <h4>Ajouter Publish Build Artifacts</h4>
+                    <p>Ajoutez une autre tâche : recherchez <strong>"Publish Build Artifacts"</strong> et cliquez sur <strong>"Add"</strong>.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/12%20Ajout%20de%20la%20t%C3%A2che%20Publish%20build%20Artifacts.png" alt="Recherche et ajout de la tâche Publish Build Artifacts" loading="lazy">
+                        <span class="image-caption">Recherchez "Publish Build Artifacts" et ajoutez-la au pipeline</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">13</div>
+                <div class="step-content">
+                    <h4>Configurer Publish Build Artifacts</h4>
+                    <p>Cliquez sur la tâche Publish Build Artifacts pour la configurer :</p>
+                    <ul style="margin: 12px 0; padding-left: 24px; color: var(--text-secondary);">
+                        <li><strong>Path to publish</strong> : <code class="inline-code">$(Build.ArtifactStagingDirectory)</code></li>
+                        <li><strong>Artifact name</strong> : <code class="inline-code">drop</code></li>
+                        <li><strong>Artifact publish location</strong> : <strong>Azure Pipelines</strong></li>
+                    </ul>
+                    <div class="step-image">
+                        <img src="./screenshots/13%20Conf%20de%20Publish%20build%20Artifacts.png" alt="Configuration détaillée de la tâche Publish Build Artifacts" loading="lazy">
+                        <span class="image-caption">Configurez le chemin, le nom de l'artifact et l'emplacement de publication</span>
+                    </div>
+                    <div class="step-image">
+                        <img src="./images/Publish%20Artifact%20drop.jpeg" alt="Configuration de la tâche Publish Build Artifacts" loading="lazy">
+                        <span class="image-caption">La tâche Publish Artifact rend vos fichiers disponibles pour la pipeline de release</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">14</div>
+                <div class="step-content">
+                    <h4>Enregistrer et exécuter</h4>
+                    <p>Cliquez sur <strong>"Save & queue"</strong> → <strong>"Save"</strong> pour enregistrer votre pipeline.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/14%20Enregistrer%20et%20executer%20sur%20Save%20puis%20cliquez%20sur%20Queue%20pour%20lancer%20manuellement.png" alt="Boutons Save et Queue pour enregistrer et exécuter la pipeline" loading="lazy">
+                        <span class="image-caption">Cliquez sur "Save" pour enregistrer, puis "Queue" pour lancer manuellement</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">15</div>
+                <div class="step-content">
+                    <h4>Sauvegarder et lancer</h4>
+                    <p>Dans la boîte de dialogue, confirmez l'enregistrement et le lancement de la pipeline.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/15%20save%20and%20Run.png" alt="Boîte de dialogue Save and run pour confirmer le lancement" loading="lazy">
+                        <span class="image-caption">Confirmez l'enregistrement et le lancement de la pipeline CI</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">16</div>
+                <div class="step-content">
+                    <h4>Vérifier le succès</h4>
+                    <p>Attendez que l'exécution se termine avec le statut <strong style="color: var(--success);">✓ Succeeded</strong>.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/16%20Succes%20de%20build.png" alt="Pipeline exécutée avec succès dans Azure DevOps" loading="lazy">
+                        <span class="image-caption">Le build est réussi — la pipeline CI a produit l'artifact "drop"</span>
+                    </div>
+                    <div class="step-image">
+                        <img src="./images/Pipeline.jpeg" alt="Pipeline exécutée avec succès dans Azure DevOps" loading="lazy">
+                        <span class="image-caption">La pipeline CI exécutée avec succès — l'artifact "drop" est maintenant disponible</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 40px;">
+                <h3 style="font-size: 1.3rem;">Exemples de pipelines YAML</h3>
+                <p>Voici l'équivalent en code YAML des pipelines CI pour différentes technologies :</p>
+            </div>
+
+            <div class="code-section">
+                <div class="code-header">
+                    <div class="code-tabs">
+                        <button class="code-tab active" onclick="switchTab(this, 'ci-static')">Site Statique</button>
+                        <button class="code-tab" onclick="switchTab(this, 'ci-node')">Node.js</button>
+                        <button class="code-tab" onclick="switchTab(this, 'ci-dotnet')">ASP.NET Core</button>
+                    </div>
+                    <button class="copy-btn" onclick="copyCode(this)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        Copier
+                    </button>
+                </div>
+                <div class="code-content">
+                    <pre><code id="ci-static"><span class="comment"># azure-pipelines.yml — Pipeline CI pour site statique</span>
+<span class="keyword">trigger</span>:
+  - <span class="string">main</span>
+
+<span class="keyword">pool</span>:
+  <span class="property">vmImage</span>: <span class="string">'ubuntu-latest'</span>
+
+<span class="keyword">steps</span>:
+  <span class="comment"># Étape 1 : Copier les fichiers sources</span>
+  - <span class="keyword">task</span>: <span class="property">CopyFiles@2</span>
+    <span class="property">inputs</span>:
+      <span class="property">SourceFolder</span>: <span class="string">'src'</span>
+      <span class="property">Contents</span>: <span class="string">'**'</span>
+      <span class="property">TargetFolder</span>: <span class="string">'$(Build.ArtifactStagingDirectory)'</span>
+
+  <span class="comment"># Étape 2 : Publier l'artifact</span>
+  - <span class="keyword">task</span>: <span class="property">PublishBuildArtifacts@1</span>
+    <span class="property">inputs</span>:
+      <span class="property">PathtoPublish</span>: <span class="string">'$(Build.ArtifactStagingDirectory)'</span>
+      <span class="property">ArtifactName</span>: <span class="string">'drop'</span>
+      <span class="property">publishLocation</span>: <span class="string">'Container'</span></code><code id="ci-node" style="display:none"><span class="comment"># azure-pipelines.yml — Pipeline CI pour Node.js / Express</span>
+<span class="keyword">trigger</span>:
+  - <span class="string">main</span>
+
+<span class="keyword">pool</span>:
+  <span class="property">vmImage</span>: <span class="string">'ubuntu-latest'</span>
+
+<span class="keyword">steps</span>:
+  <span class="comment"># Étape 1 : Installer Node.js</span>
+  - <span class="keyword">task</span>: <span class="property">NodeTool@0</span>
+    <span class="property">inputs</span>:
+      <span class="property">versionSpec</span>: <span class="string">'20.x'</span>
+
+  <span class="comment"># Étape 2 : Installer les dépendances</span>
+  - <span class="keyword">script</span>: <span class="string">npm ci</span>
+    <span class="property">displayName</span>: <span class="string">'npm install'</span>
+
+  <span class="comment"># Étape 3 : Exécuter les tests</span>
+  - <span class="keyword">script</span>: <span class="string">npm test</span>
+    <span class="property">displayName</span>: <span class="string">'npm test'</span>
+
+  <span class="comment"># Étape 4 : Compiler le projet</span>
+  - <span class="keyword">script</span>: <span class="string">npm run build</span>
+    <span class="property">displayName</span>: <span class="string">'npm run build'</span>
+
+  <span class="comment"># Étape 5 : Publier l'artifact</span>
+  - <span class="keyword">task</span>: <span class="property">PublishBuildArtifacts@1</span>
+    <span class="property">inputs</span>:
+      <span class="property">PathtoPublish</span>: <span class="string">'$(Build.ArtifactStagingDirectory)'</span>
+      <span class="property">ArtifactName</span>: <span class="string">'drop'</span></code><code id="ci-dotnet" style="display:none"><span class="comment"># azure-pipelines.yml — Pipeline CI pour ASP.NET Core</span>
+<span class="keyword">trigger</span>:
+  - <span class="string">main</span>
+
+<span class="keyword">pool</span>:
+  <span class="property">vmImage</span>: <span class="string">'ubuntu-latest'</span>
+
+<span class="keyword">variables</span>:
+  <span class="property">buildConfiguration</span>: <span class="string">'Release'</span>
+
+<span class="keyword">steps</span>:
+  <span class="comment"># Étape 1 : Installer .NET 8</span>
+  - <span class="keyword">task</span>: <span class="property">UseDotNet@2</span>
+    <span class="property">inputs</span>:
+      <span class="property">version</span>: <span class="string">'8.x'</span>
+      <span class="property">packageType</span>: <span class="string">'sdk'</span>
+
+  <span class="comment"># Étape 2 : Restore des packages NuGet</span>
+  - <span class="keyword">script</span>: <span class="string">dotnet restore</span>
+    <span class="property">displayName</span>: <span class="string">'Restore packages'</span>
+
+  <span class="comment"># Étape 3 : Build</span>
+  - <span class="keyword">script</span>: <span class="string">dotnet build --configuration $(buildConfiguration)</span>
+    <span class="property">displayName</span>: <span class="string">'Build project'</span>
+
+  <span class="comment"># Étape 4 : Tests</span>
+  - <span class="keyword">script</span>: <span class="string">dotnet test --configuration $(buildConfiguration)</span>
+    <span class="property">displayName</span>: <span class="string">'Run tests'</span>
+
+  <span class="comment"># Étape 5 : Publish</span>
+  - <span class="keyword">script</span>: <span class="string">dotnet publish --configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)</span>
+    <span class="property">displayName</span>: <span class="string">'Publish app'</span>
+
+  <span class="comment"># Étape 6 : Publier l'artifact</span>
+  - <span class="keyword">task</span>: <span class="property">PublishBuildArtifacts@1</span>
+    <span class="property">inputs</span>:
+      <span class="property">PathtoPublish</span>: <span class="string">'$(Build.ArtifactStagingDirectory)'</span>
+      <span class="property">ArtifactName</span>: <span class="string">'drop'</span></code></pre>
+                </div>
+            </div>
+
+            <div class="info-box info-tip">
+                <div class="info-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                </div>
+                <div>
+                    <h4>Agent gratuit</h4>
+                    <p>Azure DevOps offre <strong>1 800 minutes d'agent gratuit par mois</strong> pour les projets privés (illimité pour les projets publics). C'est largement suffisant pour apprendre et tester.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ============================================
+         SECTION 7 : CONNECTER AZURE DEVOPS À AZURE
+         ============================================ -->
+    <section id="service-connection" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Étape 6 — ~15 minutes</span>
+                <h2>Connecter Azure DevOps à Azure</h2>
+                <p>Pour que Azure DevOps puisse déployer sur Azure, il faut créer un pont de confiance appelé <strong>Service Connection</strong>. Nous verrons aussi comment utiliser un agent local.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h4>Accéder aux Service Connections</h4>
+                    <p>Dans Azure DevOps, allez dans <strong>Project Settings</strong> (icône d'engrenage en bas à gauche) → <strong>"Service connections"</strong> (sous Pipelines). Cliquez sur <strong>"New service connection"</strong>.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/17%20Connecter%20Azure%20DevOps%20%C3%A0%20Azure.png" alt="Menu Service Connections dans Azure DevOps" loading="lazy">
+                        <span class="image-caption">Accédez aux Service Connections dans les paramètres du projet</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h4>Choisir Azure Resource Manager</h4>
+                    <p>Sélectionnez <strong>"Azure Resource Manager"</strong>. C'est le type standard pour déployer sur Azure. Choisissez la méthode <strong>"Workload Identity Federation"</strong> (recommandée et sécurisée).</p>
+                    <div class="step-image">
+                        <img src="./screenshots/18%20Azure%20Resource%20Manager.png" alt="Sélection du type de connexion Azure Resource Manager" loading="lazy">
+                        <span class="image-caption">Sélectionnez "Azure Resource Manager" comme type de Service Connection</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <h4>Configurer la connexion</h4>
+                    <p>Remplissez le formulaire :</p>
+                    <ul style="margin: 12px 0; padding-left: 24px; color: var(--text-secondary);">
+                        <li><strong>Scope level</strong> : Subscription (Abonnement)</li>
+                        <li><strong>Subscription</strong> : sélectionnez votre abonnement Azure</li>
+                        <li><strong>Resource Group</strong> : sélectionnez celui créé précédemment</li>
+                        <li><strong>Service connection name</strong> : donnez un nom explicite (ex: <code class="inline-code">Azure DevOps déploiement</code>)</li>
+                    </ul>
+                    <p>Cochez <strong>"Grant access permission to all pipelines"</strong>. Cliquez sur <strong>"Save"</strong>.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/19%20Connecter%20votre%20compte%20Azure.png" alt="Formulaire de configuration de la connexion Azure" loading="lazy">
+                        <span class="image-caption">Remplissez les informations de votre abonnement Azure et enregistrez la connexion</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <h4>Autoriser l'accès</h4>
+                    <p>Autorisez Azure DevOps à accéder à votre compte Azure en confirmant les permissions demandées.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/20%20Connecter%20votre%20compte%20Azure.png" alt="Écran d'autorisation d'accès Azure" loading="lazy">
+                        <span class="image-caption">Autorisez l'accès pour établir le pont de confiance entre DevOps et Azure</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">05</div>
+                <div class="step-content">
+                    <h4>Connexion établie</h4>
+                    <p>Votre Service Connection est maintenant créée et active. Elle apparaît dans la liste des connexions.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/21%20Connecter%20votre%20compte%20Azure.png" alt="Service Connection créée et active dans la liste" loading="lazy">
+                        <span class="image-caption">La connexion est établie — Azure DevOps peut maintenant déployer sur Azure</span>
+                    </div>
+                    <div class="step-image">
+                        <img src="./images/service%20de%20connection%20.jpeg" alt="Page de détails d'une Service Connection Azure Resource Manager" loading="lazy">
+                        <span class="image-caption">La Service Connection est créée avec Workload Identity Federation — elle autorise Azure DevOps à déployer sur votre abonnement</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 48px;">
+                <h3 style="font-size: 1.4rem;">Option avancée : Agent auto-hébergé</h3>
+                <p>Si vous préférez exécuter les pipelines sur votre propre machine (plus de contrôle, pas de limite de minutes) :</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">06</div>
+                <div class="step-content">
+                    <h4>Télécharger l'agent</h4>
+                    <p>Dans Azure DevOps, allez dans <strong>Project Settings → Agent pools → Default → New agent</strong>. Choisissez votre système d'exploitation (Windows, macOS ou Linux) et cliquez sur <strong>"Download"</strong>.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/22%20Cr%C3%A9ation%20d'%20Agent%20auto-h%C3%A9berg%C3%A9.png" alt="Page de téléchargement de l'agent auto-hébergé" loading="lazy">
+                        <span class="image-caption">Téléchargez l'agent correspondant à votre système d'exploitation (Windows x64 recommandé)</span>
+                    </div>
+                    <div class="step-image">
+                        <img src="./images/Agent%20Pools%20creation.jpeg" alt="Page de téléchargement et configuration d'un agent auto-hébergé" loading="lazy">
+                        <span class="image-caption">Téléchargez l'agent correspondant à votre système d'exploitation (Windows x64 recommandé)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">07</div>
+                <div class="step-content">
+                    <h4>Configurer l'agent</h4>
+                    <p>Extrayez l'archive téléchargée dans un dossier (ex: <code class="inline-code">C:\agent</code>). Ouvrez PowerShell dans ce dossier et exécutez :</p>
+                    <div class="step-image">
+                        <img src="./screenshots/23%20Cr%C3%A9ation%20d'%20Agent%20auto-h%C3%A9berg%C3%A9.png" alt="Page de configuration de l'agent auto-hébergé" loading="lazy">
+                        <span class="image-caption">Suivez les instructions pour configurer l'agent avec votre organisation et votre PAT</span>
+                    </div>
+                    <div class="code-section" style="margin-top: 12px;">
+                        <div class="code-header">
+                            <div class="code-tabs">
+                                <button class="code-tab active">PowerShell</button>
+                            </div>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                Copier
+                            </button>
+                        </div>
+                        <div class="code-content">
+                            <pre><code><span class="comment"># Se placer dans le dossier de l'agent</span>
+<span class="keyword">cd</span> <span class="string">C:\agent</span>
+
+<span class="comment"># Configurer l'agent (suivez les questions interactives)</span>
+<span class="keyword">.\config.cmd</span>
+
+<span class="comment"># Réponses recommandées :</span>
+<span class="comment"># Server URL : https://dev.azure.com/votre-organisation</span>
+<span class="comment"># Auth type : PAT</span>
+<span class="comment"># PAT : collez votre token créé à l'étape 2</span>
+<span class="comment"># Pool : Default</span>
+<span class="comment"># Agent name : votre-pc (par défaut)</span>
+
+<span class="comment"># Exécuter l'agent en mode interactif</span>
+<span class="keyword">.\run.cmd</span></code></pre>
+                        </div>
+                    </div>
+                    <div class="step-image">
+                        <img src="./images/executeer%20agent%20local.jpeg" alt="Fenêtre PowerShell montrant l'exécution de l'agent local" loading="lazy">
+                        <span class="image-caption">L'agent local est en cours d'exécution et écoute les travaux de la pipeline</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box info-warning">
+                <div class="info-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <div>
+                    <h4>L'agent doit rester ouvert</h4>
+                    <p>Tant que la fenêtre PowerShell avec <code class="inline-code">.\run.cmd</code> est ouverte, votre agent est actif. Si vous fermez la fenêtre, l'agent s'arrête et les pipelines échoueront. Pour un fonctionnement permanent, configurez l'agent comme un service Windows.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 8 : PIPELINE DE RELEASE (CD)
+         ============================================ -->
+    <section id="release-cd" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Étape 7 — ~20 minutes</span>
+                <h2>Pipeline de Release (CD)</h2>
+                <p>La Release prend l'artifact produit par la CI et le déploie automatiquement sur Azure. C'est la dernière étape avant de voir votre site en ligne !</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h4>Créer une Release Pipeline</h4>
+                    <p>Dans Azure DevOps, allez dans <strong>"Pipelines" → "Releases"</strong>. Cliquez sur <strong>"New pipeline"</strong> (ou "Nouveau").</p>
+                    <div class="step-image">
+                        <img src="./screenshots/24%20Cr%C3%A9ation%20de%20release.png" alt="Page Releases dans Azure DevOps" loading="lazy">
+                        <span class="image-caption">Accédez à la section Releases et cliquez sur "New pipeline"</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h4>Choisir Empty job</h4>
+                    <p>Sélectionnez le template <strong>"Empty job"</strong> pour créer une release pipeline vierge.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/25%20Cr%C3%A9ation%20de%20release%20Empty%20job.png" alt="Sélection du template Empty job pour la release" loading="lazy">
+                        <span class="image-caption">Sélectionnez le template "Empty job" pour configurer votre release from scratch</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <h4>Ajouter l'artifact</h4>
+                    <p>Dans la section <strong>"Artifacts"</strong>, cliquez sur <strong>"+ Add"</strong>. Sélectionnez :</p>
+                    <ul style="margin: 12px 0; padding-left: 24px; color: var(--text-secondary);">
+                        <li><strong>Source type</strong> : Build</li>
+                        <li><strong>Project</strong> : votre projet actuel</li>
+                        <li><strong>Source (Build pipeline)</strong> : sélectionnez votre pipeline CI créée précédemment</li>
+                        <li><strong>Default version</strong> : Latest</li>
+                    </ul>
+                    <div class="step-image">
+                        <img src="./screenshots/26%20Ajout%20d'un%20artifacts.png" alt="Ajout d'un artifact build à la release pipeline" loading="lazy">
+                        <span class="image-caption">Ajoutez l'artifact produit par votre pipeline CI comme source de la release</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <h4>Activer le déploiement continu</h4>
+                    <p>Cliquez sur l'icône d'éclair ⚡ sur l'artifact ajouté. Cochez <strong>"Enabled"</strong> pour le <strong>"Continuous deployment trigger"</strong>. Ainsi, dès qu'un nouveau build est disponible, la release se déclenchera automatiquement. Filtrez sur la branche <strong>main</strong> (ou master).</p>
+                    <div class="step-image">
+                        <img src="./screenshots/27%20Activer%20le%20deploiement%20continu%20et%20le%20filtre%20sur%20%20le%20master%20ou%20main.png" alt="Activation du déploiement continu avec filtre sur main" loading="lazy">
+                        <span class="image-caption">Activez le déclenchement continu et filtrez sur la branche main</span>
+                    </div>
+                    <div class="step-image">
+                        <img src="./images/Creation%20de%20release.jpeg" alt="Configuration du déclenchement continu dans la release pipeline" loading="lazy">
+                        <span class="image-caption">Activez le déclenchement continu pour que chaque build déclenche automatiquement un déploiement</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">05</div>
+                <div class="step-content">
+                    <h4>Configurer le stage</h4>
+                    <p>Cliquez sur le stage <strong>"Stage 1"</strong> (ou renommez-le en <strong>"Déploiement Azure"</strong>). C'est ici que vous configurerez les tâches de déploiement.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/28%20Configurer%20le%20stage%20de%20d%C3%A9ploiement.png" alt="Configuration du stage de déploiement" loading="lazy">
+                        <span class="image-caption">Renommez et configurez le stage de déploiement Azure</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">06</div>
+                <div class="step-content">
+                    <h4>Choisir l'agent pool Default</h4>
+                    <p>Dans les paramètres du job du stage, sélectionnez <strong>"Default"</strong> comme Agent pool.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/29%20Agent%20job%20choisissez%20Default.png" alt="Sélection de l'agent pool Default dans le stage" loading="lazy">
+                        <span class="image-caption">Sélectionnez "Default" comme Agent pool pour le stage de déploiement</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">07</div>
+                <div class="step-content">
+                    <h4>Ajouter la tâche Azure CLI</h4>
+                    <p>Dans les tâches du stage, cliquez sur le <strong>"+"</strong> et recherchez <strong>"Azure CLI"</strong>. Ajoutez-la au job.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/30%20Ajout%20t%C3%A2che%20Azure%20CLI.png" alt="Ajout de la tâche Azure CLI au stage" loading="lazy">
+                        <span class="image-caption">Recherchez et ajoutez la tâche "Azure CLI" au stage de déploiement</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">08</div>
+                <div class="step-content">
+                    <h4>Configurer la tâche Azure CLI</h4>
+                    <p>Cliquez sur la tâche Azure CLI et configurez :</p>
+                    <ul style="margin: 12px 0; padding-left: 24px; color: var(--text-secondary);">
+                        <li><strong>Azure Resource Manager connection</strong> : sélectionnez votre Service Connection</li>
+                        <li><strong>Script Type</strong> : Batch</li>
+                        <li><strong>Script Location</strong> : Inline script</li>
+                    </ul>
+                    <div class="step-image">
+                        <img src="./screenshots/31%20Config%20t%C3%A2che%20Azure%20CLI.png" alt="Configuration détaillée de la tâche Azure CLI" loading="lazy">
+                        <span class="image-caption">Sélectionnez votre Service Connection et choisissez "Inline script" pour exécuter une commande Azure CLI</span>
+                    </div>
+                    <div class="step-image">
+                        <img src="./images/Azure%20CLI.jpeg" alt="Configuration de la tâche Azure CLI dans la release pipeline" loading="lazy">
+                        <span class="image-caption">Sélectionnez votre Service Connection et choisissez "Inline script" pour exécuter une commande Azure CLI</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">09</div>
+                <div class="step-content">
+                    <h4>Écrire le script de déploiement</h4>
+                    <p>Dans le champ <strong>"Inline Script"</strong>, collez la commande suivante (adaptez le nom du compte de stockage) :</p>
+                    <div class="code-section" style="margin-top: 12px;">
+                        <div class="code-header">
+                            <div class="code-tabs">
+                                <button class="code-tab active">Blob Storage (statique)</button>
+                            </div>
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                Copier
+                            </button>
+                        </div>
+                        <div class="code-content">
+                            <pre><code><span class="comment"># Déployer les fichiers vers le conteneur $web du Blob Storage</span>
+<span class="keyword">az</span> <span class="property">storage</span> <span class="property">blob</span> <span class="property">upload-batch</span> \
+  <span class="property">--account-name</span> <span class="string">"votre-compte-stockage"</span> \
+  <span class="property">--account-key</span> <span class="string">"$(storageKey)"</span> \
+  <span class="property">--destination</span> <span class="string">'\$web'</span> \
+  <span class="property">--source</span> <span class="string">'$(System.DefaultWorkingDirectory)/_VotrePipeline-CI/drop'</span></code></pre>
+                        </div>
+                    </div>
+                    <p style="margin-top: 12px;">Pour stocker la clé en toute sécurité, ajoutez une variable <code class="inline-code">storageKey</code> dans l'onglet <strong>"Variables"</strong> de la release (cochez le cadenas 🔒 pour la masquer).</p>
+                    <div class="step-image">
+                        <img src="./images/Azure%20CLI%20suite.jpeg" alt="Script Azure CLI de déploiement vers le Blob Storage" loading="lazy">
+                        <span class="image-caption">Le script upload-batch envoie tous les fichiers de l'artifact vers le conteneur $web</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">10</div>
+                <div class="step-content">
+                    <h4>Enregistrer la pipeline</h4>
+                    <p>Cliquez sur <strong>"Save"</strong> en haut à droite pour enregistrer votre release pipeline.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/32%20Enregister%20et%20creer%20une%20release.png" alt="Bouton Save pour enregistrer la release pipeline" loading="lazy">
+                        <span class="image-caption">Enregistrez votre pipeline de release avant de créer une release</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">11</div>
+                <div class="step-content">
+                    <h4>Créer une release</h4>
+                    <p>Cliquez sur <strong>"Create release"</strong> → <strong>"Create"</strong> pour lancer manuellement le premier déploiement.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/33%20%20creer%20une%20release.png" alt="Boîte de dialogue Create release" loading="lazy">
+                        <span class="image-caption">Créez une release manuelle pour lancer le premier déploiement</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">12</div>
+                <div class="step-content">
+                    <h4>Release créée</h4>
+                    <p>La release est créée et le déploiement est en cours. Vous pouvez suivre la progression en temps réel.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/34%20%20%20release%20creer.png" alt="Release créée avec le statut du déploiement" loading="lazy">
+                        <span class="image-caption">La release est créée — le déploiement est en cours d'exécution</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">13</div>
+                <div class="step-content">
+                    <h4>Déploiement réussi</h4>
+                    <p>Chaque étape doit afficher <strong style="color: var(--success);">✓ Succeeded</strong> :</p>
+                    <ul style="margin: 12px 0; padding-left: 24px; color: var(--text-secondary);">
+                        <li>Initialize job</li>
+                        <li>Download artifact</li>
+                        <li>Azure CLI</li>
+                        <li>Finalize Job</li>
+                    </ul>
+                    <div class="step-image">
+                        <img src="./screenshots/35%20Deploiement%20succes.png" alt="Déploiement réussi avec toutes les étapes au vert" loading="lazy">
+                        <span class="image-caption">Toutes les étapes sont au vert — le déploiement est réussi !</span>
+                    </div>
+                    <div class="step-image">
+                        <img src="./images/deployment.jpeg" alt="Liste des releases avec le statut du déploiement" loading="lazy">
+                        <span class="image-caption">La release est créée et le déploiement est en cours — vous pouvez suivre la progression en temps réel</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">14</div>
+                <div class="step-content">
+                    <h4>Vérifier les logs</h4>
+                    <p>Cliquez sur la tâche <strong>"Azure CLI"</strong> dans les logs pour voir le détail de l'exécution et récupérer le lien du site déployé.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/36%20Cliquez%20sur%20Azure%20CLI%20pour%20voir%20le%20lien%20du%20site.png" alt="Logs de la tâche Azure CLI avec le lien du site" loading="lazy">
+                        <span class="image-caption">Consultez les logs de la tâche Azure CLI pour voir le lien de votre site</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">15</div>
+                <div class="step-content">
+                    <h4>Site publié</h4>
+                    <p>Votre site est maintenant en ligne ! L'URL du site publié est affichée dans les logs de la tâche Azure CLI.</p>
+                    <div class="step-image">
+                        <img src="./screenshots/36%20Lien%20du%20site%20publier.png" alt="URL du site web publié sur Azure" loading="lazy">
+                        <span class="image-caption">Votre site est publié et accessible via l'URL affichée dans les logs</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">16</div>
+                <div class="step-content">
+                    <h4>Vérifier le succès du déploiement</h4>
+                    <p>Cliquez sur la release pour voir les logs. Chaque étape doit afficher <strong style="color: var(--success);">✓ Succeeded</strong> :</p>
+                    <ul style="margin: 12px 0; padding-left: 24px; color: var(--text-secondary);">
+                        <li>Initialize job</li>
+                        <li>Download artifact</li>
+                        <li>Azure CLI</li>
+                        <li>Finalize Job</li>
+                    </ul>
+                    <div class="step-image">
+                        <img src="./images/deployment.jpeg" alt="Logs de déploiement montrant toutes les étapes réussies" loading="lazy">
+                        <span class="image-caption">Toutes les étapes sont au vert — le déploiement est réussi !</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 48px;">
+                <h3 style="font-size: 1.3rem;">Déploiement sur App Service (dynamique)</h3>
+                <p>Si vous avez choisi le parcours App Service, remplacez la tâche Azure CLI par :</p>
+            </div>
+
+            <div class="code-section">
+                <div class="code-header">
+                    <div class="code-tabs">
+                        <button class="code-tab active">App Service Deploy</button>
+                    </div>
+                    <button class="copy-btn" onclick="copyCode(this)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        Copier
+                    </button>
+                </div>
+                <div class="code-content">
+                    <pre><code><span class="comment"># Dans les tâches du stage, ajoutez :</span>
+<span class="comment"># "Azure App Service deploy" (recherchez dans le marketplace)</span>
+
+<span class="comment"># Configuration :</span>
+<span class="comment"># - Azure subscription : votre Service Connection</span>
+<span class="comment"># - App Service type : Web App on Windows (ou Linux)</span>
+<span class="comment"># - App Service name : votre-app-service</span>
+<span class="comment"># - Package or folder : $(System.DefaultWorkingDirectory)/_VotrePipeline-CI/drop</span></code></pre>
+                </div>
+            </div>
+
+            <div class="info-box info-tip">
+                <div class="info-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                </div>
+                <div>
+                    <h4>Déploiement automatique activé</h4>
+                    <p>Maintenant, à chaque fois que vous ferez un <code class="inline-code">git push</code> sur la branche <code class="inline-code">main</code>, la pipeline CI se lancera, puis la release CD déploiera automatiquement votre site. Votre workflow est 100% automatisé !</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 9 : VÉRIFIER ET MONITORER
+         ============================================ -->
+    <section id="verification" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Étape 8 — ~5 minutes</span>
+                <h2>Vérifier et monitorer le déploiement</h2>
+                <p>Votre site est déployé ! Voici comment vérifier qu'il fonctionne et résoudre les problèmes courants.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h4>Vérifier l'URL du site</h4>
+                    <p><strong>Site statique (Blob)</strong> : retournez dans le portail Azure → votre compte de stockage → "Site web statique". L'URL principale est affichée (format <code class="inline-code">https://votre-compte.z28.web.core.windows.net</code>).</p>
+                    <p style="margin-top: 8px;"><strong>App Service</strong> : allez dans votre App Service → "Vue d'ensemble". Copiez l'URL par défaut.</p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h4>Consulter les logs Azure DevOps</h4>
+                    <p>Si quelque chose ne va pas, allez dans <strong>Azure DevOps → Releases → votre release → Logs</strong>. Cliquez sur chaque étape pour voir le détail des erreurs.</p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <h4>Monitorer dans Azure Portal</h4>
+                    <p>Pour les App Service : allez dans <strong>"Supervision" → "Journaux"</strong> ou <strong>"Métriques"</strong>. Vous pouvez voir les requêtes, les erreurs, la consommation CPU/mémoire.</p>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 48px;">
+                <h3 style="font-size: 1.4rem;">Problèmes courants et solutions</h3>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card feature-card">
+                    <div class="feature-icon" style="background: rgba(231, 72, 86, 0.15); color: var(--danger);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    </div>
+                    <h3>Erreur 403 Forbidden</h3>
+                    <p>L'accès anonyme aux blobs n'est pas activé. Retournez dans la configuration du compte de stockage et activez "Autoriser l'accès anonyme aux objets blob".</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon" style="background: rgba(231, 72, 86, 0.15); color: var(--danger);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    </div>
+                    <h3>Erreur 404 Not Found</h3>
+                    <p>Le fichier index.html n'est pas trouvé. Vérifiez que le document index est bien défini comme "index.html" dans la configuration du site web statique.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon" style="background: rgba(231, 72, 86, 0.15); color: var(--danger);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    </div>
+                    <h3>Pipeline failed</h3>
+                    <p>Lisez attentivement le message d'erreur dans les logs. Les causes fréquentes : chemin de fichier incorrect, agent arrêté, ou Service Connection mal configurée.</p>
+                </div>
+                <div class="card feature-card">
+                    <div class="feature-icon" style="background: rgba(231, 72, 86, 0.15); color: var(--danger);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                    </div>
+                    <h3>Agent non disponible</h3>
+                    <p>Si vous utilisez un agent local, vérifiez que la fenêtre PowerShell avec <code class="inline-code">.\run.cmd</code> est toujours ouverte. Sinon, relancez-la.</p>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 8px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Checklist finale
+                </h3>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check1">
+                    <label for="check1">Compte Azure créé avec crédits gratuits</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check2">
+                    <label for="check2">Organisation et projet Azure DevOps créés</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check3">
+                    <label for="check3">Personal Access Token (PAT) généré et sauvegardé</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check4">
+                    <label for="check4">Code source poussé sur le dépôt (main)</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check5">
+                    <label for="check5">Ressources Azure créées (Blob Storage ou App Service)</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check6">
+                    <label for="check6">Pipeline CI configurée et exécutée avec succès</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check7">
+                    <label for="check7">Service Connection créée entre DevOps et Azure</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check8">
+                    <label for="check8">Release CD configurée et déploiement réussi</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check9">
+                    <label for="check9">Site accessible publiquement via l'URL</label>
+                </div>
+            </div>
+
+            <div class="info-box info-note" style="margin-top: 32px;">
+                <div class="info-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                </div>
+                <div>
+                    <h4>Vous avez réussi !</h4>
+                    <p>Vous maîtrisez maintenant les bases du déploiement continu avec Azure DevOps. Pour aller plus loin, explorez les <strong>environments</strong> (dev/staging/prod), les <strong>approbations manuelles</strong> avant production, et le <strong>monitoring avec Application Insights</strong>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="nav-logo">
+                    <svg class="azure-icon" viewBox="0 0 96 96" fill="none">
+                        <path d="M33.3 64.6L53 8.4c.5-1.5 2.4-1.5 2.9 0l12.8 38.6c.2.6.8 1 1.4 1h18.4c1.1 0 1.8-1.2 1.2-2.2L59.4 1.9C58.9.8 57.8.2 56.6.2H39.4c-1.2 0-2.3.6-2.8 1.7L1.2 86.3c-.5 1 .2 2.2 1.3 2.2h24.6c.8 0 1.5-.5 1.8-1.2l4.4-22.7z" fill="#0078D4"/>
+                        <path d="M59.4 95.8c1.2 0 2.3-.6 2.8-1.7l17.8-38.5c.6-1-.2-2.2-1.3-2.2H60.4c-.6 0-1.2.4-1.4 1L46.2 93.1c-.5 1.5 1.4 2.7 2.9 1.7l10.3-6z" fill="#0078D4"/>
+                    </svg>
+                    <span>Azure DevOps — Tutoriel Débutant</span>
+                </div>
+                <p>Guide complet créé par ISSIAGA SOUMAH pour accompagner les débutants dans leur premier déploiement sur Azure avec Azure DevOps.</p>
+            </div>
+            <div class="footer-links">
+                <a href="https://docs.microsoft.com/fr-fr/azure/devops/" target="_blank">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    Documentation Azure DevOps
+                </a>
+                <a href="https://portal.azure.com" target="_blank">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    Portail Azure
+                </a>
+                <a href="https://learn.microsoft.com/fr-fr/training/" target="_blank">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    Microsoft Learn
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© ISSIAGA SOUMAH 2025-2026 — Guide créé pour faciliter le déploiement sur Azure</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.classList.toggle('active');
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.classList.remove('active');
+                }
+            });
+        });
+
+        // Copy Code
+        function copyCode(btn) {
+            const codeSection = btn.closest('.code-section');
+            const code = codeSection.querySelector('code');
+            const text = code.innerText;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const original = btn.innerHTML;
+                btn.innerHTML = `
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Copié!
+                `;
+                setTimeout(() => {
+                    btn.innerHTML = original;
+                }, 2000);
+            });
+        }
+
+        // Tab Switching for Code Blocks
+        function switchTab(btn, tabId) {
+            const codeSection = btn.closest('.code-section');
+            const tabs = codeSection.querySelectorAll('.code-tab');
+            const codes = codeSection.querySelectorAll('code');
+            
+            tabs.forEach(t => t.classList.remove('active'));
+            codes.forEach(c => c.style.display = 'none');
+            
+            btn.classList.add('active');
+            document.getElementById(tabId).style.display = 'block';
+        }
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe cards, step cards, path cards, glossary terms
+        document.querySelectorAll('.card, .step-card, .path-card, .glossary-term, .checklist-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.querySelector('.navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.style.background = 'rgba(15, 23, 42, 0.95)';
+            } else {
+                navbar.style.background = 'rgba(15, 23, 42, 0.8)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
